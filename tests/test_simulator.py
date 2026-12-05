@@ -128,6 +128,16 @@ class TestTelemetrySimulator(unittest.TestCase):
                     self.assertGreaterEqual(ev["data"]["packet_loss_pct"], 0.0)
                     self.assertLessEqual(ev["data"]["packet_loss_pct"], 100.0)
 
+    def test_building_coverage_and_flash_crowd_switch_surge(self) -> None:
+        ts = datetime(2026, 11, 18, 8, 0, 0, tzinfo=timezone.utc)  # 15:00 WIB
+        normal_events, _ = TelemetrySimulator(seed=21, dirty_rate=0.0).generate_tick(ts, flash_crowd=False)
+        surge_events, _ = TelemetrySimulator(seed=21, dirty_rate=0.0).generate_tick(ts, flash_crowd=True)
+
+        self.assertEqual({ev["building_id"] for ev in normal_events}, set(get_building_ids()))
+        normal_in = sum(e["data"]["port_in_mbps"] for e in normal_events if e["device_type"] == "switch") / 8
+        surge_in = sum(e["data"]["port_in_mbps"] for e in surge_events if e["device_type"] == "switch") / 8
+        self.assertGreater(surge_in, normal_in)
+
 
 if __name__ == "__main__":
     unittest.main()
