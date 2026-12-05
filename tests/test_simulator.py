@@ -113,6 +113,21 @@ class TestTelemetrySimulator(unittest.TestCase):
             self.assertTrue(is_flash_crowd_active(0.0, ts_inside, flag_path, every_min=0, duration_min=5))
             self.assertFalse(is_flash_crowd_active(0.0, ts_end, flag_path, every_min=0, duration_min=5))
 
+    def test_zero_dirty_rate_emits_clean_events_only(self) -> None:
+        sim = TelemetrySimulator(seed=99, dirty_rate=0.0)
+        start = datetime(2026, 11, 18, 4, 0, 0, tzinfo=timezone.utc)
+        for i in range(5):
+            events, ledger = sim.generate_tick(start + timedelta(minutes=i))
+            self.assertEqual(len(events), 24)
+            self.assertEqual(ledger, [])
+            for ev in events:
+                if ev["device_type"] == "switch":
+                    self.assertGreaterEqual(ev["data"]["port_in_mbps"], 0.0)
+                    self.assertLessEqual(ev["data"]["port_in_mbps"], 10_000.0)
+                elif ev["device_type"] == "latency_probe":
+                    self.assertGreaterEqual(ev["data"]["packet_loss_pct"], 0.0)
+                    self.assertLessEqual(ev["data"]["packet_loss_pct"], 100.0)
+
 
 if __name__ == "__main__":
     unittest.main()
