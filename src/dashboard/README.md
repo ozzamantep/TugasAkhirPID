@@ -13,6 +13,8 @@ Komponen ini menyediakan provisioning otomatis Grafana dan definisi dasbor untuk
 
 - **Timezone (`Asia/Jakarta`)**: Kolom waktu dari PostgreSQL dikembalikan sebagai `TIMESTAMPTZ` (UTC) sehingga Grafana melakukan konversi ke WIB di lapisan visualisasi tanpa offset ganda.
 - **Tag Dasbor**: `campus`, `network`, `wib`, ditambah `realtime` atau `warehouse` sesuai jenis dasbor.
+- **Shared Crosshair (`graphTooltip: 1`)**: Kursor pada panel time-series disinkronkan antar grafik untuk memudahkan korelasi lonjakan trafik, latensi, dan packet loss.
+- **Batas SLA Visual**: Latensi p95 (`100 ms`) dan packet loss maksimum (`2%`) pada dasbor real-time.
 
 ## Validasi JSON
 
