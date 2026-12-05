@@ -21,6 +21,7 @@ Komponen ini menyediakan provisioning otomatis Grafana dan definisi dasbor untuk
 - **Folder**: `Jaringan Kampus (PID Topik 5)`
 - **Datasource UID**: `postgres-campus`
 - **Dashboard UID**: `campus-realtime-wib` (Real-Time) dan `campus-historical-wib` (Historis 7 Hari)
+- **Rentang Waktu & Refresh**: Real-Time (`now-1h` s.d. `now`, refresh `10s`) dan Historis 7 Hari (`now-7d` s.d. `now`, refresh `1m`)
 
 ## Validasi JSON
 
