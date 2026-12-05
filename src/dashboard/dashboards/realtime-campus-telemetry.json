@@ -5,6 +5,7 @@
   "tags": ["campus", "network", "wib", "realtime"],
   "editable": true,
   "timezone": "Asia/Jakarta",
+  "weekStart": "monday",
   "graphTooltip": 1,
   "refresh": "10s",
   "schemaVersion": 39,
