@@ -47,6 +47,14 @@ class TestSparkStreamingLogic(unittest.TestCase):
         self.assertAlmostEqual(anomaly["upper_band"], 103.0)
         self.assertAlmostEqual(anomaly["z_score"], 4.0)
 
+    def test_detect_moving_avg_anomaly_lower_band(self) -> None:
+        history = [100.0, 102.0, 98.0, 101.0, 99.0, 100.0, 103.0, 97.0, 101.0, 99.0]
+        anomaly = detect_moving_avg_anomaly(80.0, history)
+        self.assertIsNotNone(anomaly)
+        assert anomaly is not None
+        self.assertLess(anomaly["z_score"], -3.0)
+        self.assertLess(anomaly["port_in_mbps"], anomaly["lower_band"])
+
 
 if __name__ == "__main__":
     unittest.main()
