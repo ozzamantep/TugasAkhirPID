@@ -9,6 +9,11 @@ Komponen ini menyediakan provisioning otomatis Grafana dan definisi dasbor untuk
 - `dashboards/realtime-campus-telemetry.json`: Dasbor pemantauan real-time (window 1 menit & 5 menit dari skema `streaming.*`, alert real-time, serta anomali trafik).
 - `dashboards/historical-campus-warehouse.json`: Dasbor analitik historis 7 hari dan kepatuhan SLA dari skema `warehouse.*` beserta tabel rekonsiliasi kualitas data.
 
+## Konvensi Timezone & Tag
+
+- **Timezone (`Asia/Jakarta`)**: Kolom waktu dari PostgreSQL dikembalikan sebagai `TIMESTAMPTZ` (UTC) sehingga Grafana melakukan konversi ke WIB di lapisan visualisasi tanpa offset ganda.
+- **Tag Dasbor**: `campus`, `network`, `wib`, ditambah `realtime` atau `warehouse` sesuai jenis dasbor.
+
 ## Validasi JSON
 
 Pastikan setiap perubahan pada file dasbor tetap valid secara sintaks:
