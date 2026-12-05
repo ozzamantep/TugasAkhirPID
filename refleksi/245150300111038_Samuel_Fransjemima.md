@@ -6,7 +6,7 @@
 
 ## 1. Kontribusi Utama
 
-Saya bertanggung jawab pada komponen Ingestion & Streaming (src/simulator/, src/bridge/, src/spark/), meliputi:
+Saya bertanggung jawab pada komponen Ingestion & Streaming (src/simulator/, src/bridge/, src/spark/), yang mencakup:
 
 Simulator Python untuk 24 perangkat di 4 gedung (8 switch, 12 access point, 4 latency probe) dengan pola beban jam kuliah/malam, flash crowd terjadwal berkala maupun manual (flash_crowd.flag), mode backfill 7 hari ke MongoDB, serta penyisipan 5 jenis data kotor terkontrol yang dicatat ke injection ledger.
 Ingesti dari Mosquitto MQTT → Bridge Python (mqtt_to_kafka.py) → Kafka (KRaft) → Consumer MongoDB (kafka_to_mongo.py).
@@ -20,4 +20,4 @@ Kendala 2 (Window awal & warm-up anomali): Saat startup, window awal yang belum 
 ## 3. Pembelajaran
 
 Memahami cara kerja decoupling ingesti data menggunakan MQTT dan Kafka sehingga data mentah tetap aman tersimpan di MongoDB sementara Spark memproses agregasi real-time secara paralel.
-Memahami pentingnya seed deterministik dan injection ledger untuk mengaudit efektivitas penanganan data kotor, serta memisahkan logika murni (streaming_logic.py, generator.py) agar mudah diuji lewat unit test tanpa harus menyalakan seluruh container Docker.
+Memahami pentingnya seed deterministik dan injection ledger untuk mengaudit efektivitas penanganan data kotor, serta memisahkan logika murni (streaming_logic.py, generator.py) agar mudah diuji melalui unit test tanpa harus menyalakan seluruh container Docker.
