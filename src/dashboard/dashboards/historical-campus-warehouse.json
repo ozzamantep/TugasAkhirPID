@@ -4,6 +4,7 @@
   "description": "Dasbor analitik historis 7 hari untuk memantau peringkat gedung bermasalah, tren kepatuhan SLA harian, trafik per jam, dan rekonsiliasi kualitas data dari skema warehouse.",
   "tags": ["campus", "network", "wib", "warehouse"],
   "timezone": "Asia/Jakarta",
+  "graphTooltip": 1,
   "refresh": "1m",
   "schemaVersion": 39,
   "version": 3,
