@@ -11,6 +11,7 @@
       "id": 1,
       "type": "timeseries",
       "title": "Trafik Masuk Rata-Rata per Gedung (Mbps, Window 1 Menit)",
+      "description": "Rata-rata trafik masuk (avg_port_in_mbps) per gedung dalam satuan Mbps pada window 1 menit. Sumber: streaming.window_metrics_1m.",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "targets": [
@@ -25,6 +26,7 @@
       "id": 2,
       "type": "timeseries",
       "title": "Jumlah Klien WiFi per Gedung (Window 1 Menit)",
+      "description": "Total klien WiFi aktif (total_wifi_clients > 0) per gedung pada window 1 menit. Sumber: streaming.window_metrics_1m.",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "targets": [
@@ -39,6 +41,7 @@
       "id": 3,
       "type": "timeseries",
       "title": "Latensi p95 per Gedung (ms, Window 5 Menit — Batas SLA 100 ms)",
+      "description": "Latensi persentil ke-95 (p95_latency_ms) per gedung pada window 5 menit dengan garis batas SLA 100 ms. Sumber: streaming.window_metrics_5m.",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "fieldConfig": {
@@ -69,6 +72,7 @@
       "id": 4,
       "type": "timeseries",
       "title": "Packet Loss Maksimum per Gedung (%, Window 5 Menit — Batas SLA 2%)",
+      "description": "Persentase packet loss maksimum (max_packet_loss_pct) per gedung pada window 5 menit dengan garis batas SLA 2%. Sumber: streaming.window_metrics_5m.",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "fieldConfig": {
@@ -99,6 +103,7 @@
       "id": 5,
       "type": "table",
       "title": "Alert Real-Time (Pelanggaran SLA, Heartbeat > 2 Menit, Anomali Trafik)",
+      "description": "Daftar 50 alert real-time terbaru mencakup pelanggaran SLA, perangkat tanpa heartbeat > 2 menit, dan anomali trafik (waktu dikonversi Grafana ke WIB). Sumber: streaming.realtime_alerts.",
       "gridPos": { "h": 8, "w": 24, "x": 0, "y": 16 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "fieldConfig": {
