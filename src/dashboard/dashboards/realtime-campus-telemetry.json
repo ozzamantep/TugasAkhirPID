@@ -1,6 +1,7 @@
 {
   "uid": "campus-realtime-wib",
   "title": "Pemantauan Jaringan Kampus — Real-Time (WIB)",
+  "description": "Dasbor pemantauan real-time (WIB) untuk trafik 1 menit, jumlah klien WiFi, latensi p95, packet loss 5 menit terhadap batas SLA, alert real-time, dan anomali trafik dari skema streaming.",
   "timezone": "Asia/Jakarta",
   "refresh": "10s",
   "schemaVersion": 39,

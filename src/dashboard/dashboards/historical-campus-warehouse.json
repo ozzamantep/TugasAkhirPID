@@ -1,6 +1,7 @@
 {
   "uid": "campus-historical-wib",
   "title": "Analitik Historis & SLA Jaringan Kampus (7 Hari, WIB)",
+  "description": "Dasbor analitik historis 7 hari untuk memantau peringkat gedung bermasalah, tren kepatuhan SLA harian, trafik per jam, dan rekonsiliasi kualitas data dari skema warehouse.",
   "timezone": "Asia/Jakarta",
   "refresh": "1m",
   "schemaVersion": 39,
