@@ -1,0 +1,19 @@
+# Dashboard & Integration (`src/dashboard`)
+
+Komponen ini menyediakan provisioning otomatis Grafana dan definisi dasbor untuk pemantauan jaringan kampus (WIB / `Asia/Jakarta`).
+
+## Struktur Direktori
+
+- `provisioning/datasources/postgres.yml`: Konfigurasi datasource PostgreSQL (`Postgres-Campus`, UID `postgres-campus`) menggunakan environment variable `POSTGRES_USER`, `POSTGRES_PASSWORD`, dan `POSTGRES_DB`.
+- `provisioning/dashboards/dashboards.yml`: Provider file yang memuat seluruh dasbor dari `/var/lib/grafana/dashboards` ke folder `Jaringan Kampus (PID Topik 5)`.
+- `dashboards/realtime-campus-telemetry.json`: Dasbor pemantauan real-time (window 1 menit & 5 menit dari skema `streaming.*`, alert real-time, serta anomali trafik).
+- `dashboards/historical-campus-warehouse.json`: Dasbor analitik historis 7 hari dan kepatuhan SLA dari skema `warehouse.*` beserta tabel rekonsiliasi kualitas data.
+
+## Validasi JSON
+
+Pastikan setiap perubahan pada file dasbor tetap valid secara sintaks:
+
+```bash
+python -m json.tool src/dashboard/dashboards/realtime-campus-telemetry.json > /dev/null
+python -m json.tool src/dashboard/dashboards/historical-campus-warehouse.json > /dev/null
+```
