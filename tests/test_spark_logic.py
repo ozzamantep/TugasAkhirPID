@@ -9,11 +9,14 @@ from src.spark.streaming_logic import (
 
 class TestSparkStreamingLogic(unittest.TestCase):
     def test_normalize_bandwidth_mbps(self) -> None:
+        self.assertAlmostEqual(normalize_bandwidth_mbps(0.0), 0.0)
         self.assertAlmostEqual(normalize_bandwidth_mbps(420.5), 420.5)
+        self.assertAlmostEqual(normalize_bandwidth_mbps(10_000.0), 10_000.0)
         self.assertAlmostEqual(normalize_bandwidth_mbps(420_500_000.0), 420.5)
         self.assertIsNone(normalize_bandwidth_mbps(None))
 
     def test_sanitize_metric_bounds(self) -> None:
+        self.assertIsNone(sanitize_metric(None, 0.0, 100.0))
         self.assertEqual(sanitize_metric(1.5, 0.0, 100.0), 1.5)
         self.assertEqual(sanitize_metric(0.0, 0.0, 100.0), 0.0)
         self.assertEqual(sanitize_metric(100.0, 0.0, 100.0), 100.0)
@@ -32,6 +35,17 @@ class TestSparkStreamingLogic(unittest.TestCase):
         assert anomaly is not None
         self.assertGreater(anomaly["z_score"], 3.0)
         self.assertGreater(anomaly["port_in_mbps"], anomaly["upper_band"])
+
+    def test_detect_moving_avg_anomaly_constant_history_uses_min_std(self) -> None:
+        constant_history = [100.0] * 10
+        # Within effective_std=1.0 * 3 band -> [97.0, 103.0]
+        self.assertIsNone(detect_moving_avg_anomaly(102.5, constant_history))
+        # Outside effective_std=1.0 * 3 band -> flagged with z_score=4.0
+        anomaly = detect_moving_avg_anomaly(104.0, constant_history)
+        self.assertIsNotNone(anomaly)
+        assert anomaly is not None
+        self.assertAlmostEqual(anomaly["upper_band"], 103.0)
+        self.assertAlmostEqual(anomaly["z_score"], 4.0)
 
 
 if __name__ == "__main__":
