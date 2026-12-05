@@ -16,6 +16,12 @@ Komponen ini menyediakan provisioning otomatis Grafana dan definisi dasbor untuk
 - **Shared Crosshair (`graphTooltip: 1`)**: Kursor pada panel time-series disinkronkan antar grafik untuk memudahkan korelasi lonjakan trafik, latensi, dan packet loss.
 - **Batas SLA Visual**: Latensi p95 (`100 ms`) dan packet loss maksimum (`2%`) pada dasbor real-time.
 
+## Referensi UID & Folder Grafana
+
+- **Folder**: `Jaringan Kampus (PID Topik 5)`
+- **Datasource UID**: `postgres-campus`
+- **Dashboard UID**: `campus-realtime-wib` (Real-Time) dan `campus-historical-wib` (Historis 7 Hari)
+
 ## Validasi JSON
 
 Pastikan setiap perubahan pada file dasbor tetap valid secara sintaks:
