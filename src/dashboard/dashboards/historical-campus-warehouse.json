@@ -11,6 +11,7 @@
       "id": 2,
       "type": "table",
       "title": "Gedung Paling Bermasalah Selama 7 Hari Terakhir (Peringkat SLA & Alert)",
+      "description": "Peringkat gedung berdasarkan jumlah window pelanggaran SLA (5 menit), durasi gangguan, persentase kepatuhan SLA, total alert, dan rata-rata latensi p95 selama 7 hari terakhir. Sumber: warehouse.fact_sla_window, warehouse.fact_alert, dan warehouse.dim_building.",
       "gridPos": { "h": 7, "w": 24, "x": 0, "y": 0 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "fieldConfig": {
@@ -40,6 +41,7 @@
       "id": 1,
       "type": "timeseries",
       "title": "Tren Ketersediaan SLA Harian per Gedung (% Waktu Patuh)",
+      "description": "Tren harian persentase kepatuhan SLA per gedung berdasarkan rasio window 5 menit yang memenuhi SLA terhadap total window harian. Sumber: warehouse.fact_sla_window dan warehouse.dim_building.",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 7 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "fieldConfig": {
@@ -66,6 +68,7 @@
       "id": 3,
       "type": "timeseries",
       "title": "Rata-Rata Trafik Masuk per Jam per Gedung (Mbps — BLD-RECT Core 10 Gbps)",
+      "description": "Rata-rata trafik masuk (avg_port_in_mbps) per jam untuk setiap gedung dalam satuan Mbps. Sumber: warehouse.fact_device_metric_hourly, warehouse.dim_time, dan warehouse.dim_building.",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 7 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "targets": [
@@ -80,6 +83,7 @@
       "id": 4,
       "type": "table",
       "title": "Kualitas Data: Disisipkan vs Tertangkap (Ledger Rekonsiliasi)",
+      "description": "Rekonsiliasi kualitas data per jenis anomali: membandingkan jumlah data kotor yang disisipkan, tertangkap, ditangani, serta persentase tangkapan. Sumber: warehouse.dq_reconciliation.",
       "gridPos": { "h": 7, "w": 24, "x": 0, "y": 15 },
       "datasource": { "type": "postgres", "uid": "postgres-campus" },
       "fieldConfig": {
