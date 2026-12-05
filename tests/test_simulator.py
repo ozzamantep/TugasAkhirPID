@@ -100,6 +100,19 @@ class TestTelemetrySimulator(unittest.TestCase):
             flag_path.write_text("on", encoding="utf-8")
             self.assertTrue(is_flash_crowd_active(60.0, ts_normal, flag_path, every_min=0, duration_min=5))
 
+    def test_krs_window_flash_crowd_active(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            flag_path = Path(tmpdir) / "flash_crowd.flag"
+            ts_before = datetime(2026, 11, 18, 2, 59, 0, tzinfo=timezone.utc)   # 09:59 WIB
+            ts_start = datetime(2026, 11, 18, 3, 0, 0, tzinfo=timezone.utc)     # 10:00 WIB
+            ts_inside = datetime(2026, 11, 18, 3, 14, 0, tzinfo=timezone.utc)   # 10:14 WIB
+            ts_end = datetime(2026, 11, 18, 3, 15, 0, tzinfo=timezone.utc)      # 10:15 WIB
+
+            self.assertFalse(is_flash_crowd_active(0.0, ts_before, flag_path, every_min=0, duration_min=5))
+            self.assertTrue(is_flash_crowd_active(0.0, ts_start, flag_path, every_min=0, duration_min=5))
+            self.assertTrue(is_flash_crowd_active(0.0, ts_inside, flag_path, every_min=0, duration_min=5))
+            self.assertFalse(is_flash_crowd_active(0.0, ts_end, flag_path, every_min=0, duration_min=5))
+
 
 if __name__ == "__main__":
     unittest.main()
