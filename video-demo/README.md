@@ -1,6 +1,6 @@
 # Video Demo (Maksimal 5 Menit)
 
-Link video demo: (ISI SETELAH UPLOAD)
+Link video demo: https://youtu.be/zvxZa_k1uSM
 
 Video demo berdurasi maksimal 5 menit sebagai cadangan apabila demo langsung gagal. Jangan commit berkas `.mp4` ke repositori.
 

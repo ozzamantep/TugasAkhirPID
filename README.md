@@ -71,6 +71,6 @@ docker compose down -v
 
 ## Video Demo
 
-- Link video demo: **(ISI SETELAH UPLOAD)** (maksimal 5 menit, cadangan bila demo langsung gagal).
+- Link video demo: https://youtu.be/zvxZa_k1uSM (durasi 4 menit 4 detik, cadangan bila demo langsung gagal).
 - Panduan skrip demo tersedia di [video-demo/script-demo-5menit.md](video-demo/script-demo-5menit.md).
 
