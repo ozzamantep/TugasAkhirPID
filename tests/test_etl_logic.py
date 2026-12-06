@@ -85,6 +85,39 @@ class TestEtlLogic(unittest.TestCase):
         self.assertEqual(int(oor_row["tertangkap_count"]), 2)
         self.assertEqual(float(oor_row["capture_rate_pct"]), 100.0)
 
+    def test_counter_reset_delta_and_packet_loss_sla(self) -> None:
+        raw_docs = [
+            {
+                "device_id": "SW-FIK-01",
+                "device_type": "switch",
+                "building_id": "BLD-FIK",
+                "timestamp": "2026-11-18T03:00:00Z",
+                "data": {"port_in_mbps": 200.0, "port_out_mbps": 150.0, "errors": 50, "uptime_s": 5000},
+            },
+            {
+                "device_id": "SW-FIK-01",
+                "device_type": "switch",
+                "building_id": "BLD-FIK",
+                "timestamp": "2026-11-18T03:01:00Z",
+                "data": {"port_in_mbps": 210.0, "port_out_mbps": 160.0, "errors": 0, "uptime_s": 0},
+            },
+            {
+                "device_id": "PRB-FIK-01",
+                "device_type": "latency_probe",
+                "building_id": "BLD-FIK",
+                "timestamp": "2026-11-18T03:01:00Z",
+                "data": {"latency_ms": 40.0, "packet_loss_pct": 3.5, "target": "core-dc.campus.ac.id"},
+            },
+        ]
+        cleaned_df, counts, _ = clean_and_audit_telemetry(raw_docs)
+        self.assertEqual(counts["counter_reset"], 1)
+        self.assertTrue((cleaned_df["errors_delta"] >= 0).all())
+
+        sla_df = compute_sla_windows(cleaned_df)
+        row = sla_df.iloc[0]
+        self.assertFalse(bool(row["is_sla_compliant"]))
+        self.assertEqual(row["violation_reason"], "PACKET_LOSS_GT_2PCT")
+
 
 if __name__ == "__main__":
     unittest.main()
