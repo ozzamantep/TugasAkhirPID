@@ -71,5 +71,7 @@ docker compose down -v
 
 ## Video Demo
 
+[![Demo Proyek Akhir PID — Topik 5 Varian B](https://img.youtube.com/vi/zvxZa_k1uSM/hqdefault.jpg)](https://youtu.be/zvxZa_k1uSM)
+
 - Link video demo: https://youtu.be/zvxZa_k1uSM (durasi 4 menit 4 detik, cadangan bila demo langsung gagal).
 
