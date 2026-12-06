@@ -69,6 +69,22 @@ class TestEtlLogic(unittest.TestCase):
         self.assertFalse(bool(fik_row["is_sla_compliant"]))
         self.assertTrue(bool(ft_row["is_sla_compliant"]))
 
+    def test_empty_input_and_reconciliation_edge_cases(self) -> None:
+        empty_df, empty_counts, empty_alerts = clean_and_audit_telemetry([])
+        self.assertTrue(empty_df.empty)
+        self.assertEqual(empty_alerts, [])
+        self.assertTrue(all(v == 0 for v in empty_counts.values()))
+
+        empty_sla = compute_sla_windows(pd.DataFrame())
+        self.assertTrue(empty_sla.empty)
+
+        ledger = [{"anomaly_type": "out_of_range"}, {"anomaly_type": "out_of_range"}]
+        reconciled = reconcile_with_ledger(ledger, {"out_of_range": 2})
+        oor_row = reconciled[reconciled["anomaly_type"] == "out_of_range"].iloc[0]
+        self.assertEqual(int(oor_row["disisipkan_count"]), 2)
+        self.assertEqual(int(oor_row["tertangkap_count"]), 2)
+        self.assertEqual(float(oor_row["capture_rate_pct"]), 100.0)
+
 
 if __name__ == "__main__":
     unittest.main()
